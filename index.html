@@ -16,7 +16,11 @@
 <body>
   <header class="topbar" id="topbar">
     <a class="brand-logo" href="#home" aria-label="AHMED MAG Home">
-      <span class="ah-mark" aria-hidden="true">AM</span>
+      <span class="ah-mark ah-mark-m" aria-hidden="true">
+        <svg viewBox="0 0 48 36" width="28" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 31C4 12 10 5 14.5 5C19 5 23.5 14 24 23C24.5 14 29 5 33.5 5C38 5 44 12 44 31" stroke="#ffd000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
       <span class="brand-meta">
         <span class="brand-name">AHMED MAG</span>
         <span class="brand-role">Creative Director</span>
@@ -24,7 +28,7 @@
     </a>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENU +</button>
     <nav class="nav" id="mainNav" aria-label="Primary Navigation">
-      <a href="#home">Showreel</a>
+      <a href="#home">Home</a>
       <a href="#work">Selected Work</a>
       <a href="#about">About</a>
       <a class="nav-brief" href="#brief">Project Brief ↗</a>
@@ -33,22 +37,31 @@
 
   <main>
     <section class="hero" id="home" aria-labelledby="heroTitle">
-      <div class="hero-media" id="heroMedia" aria-hidden="true"></div>
-      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-backdrop" aria-hidden="true"></div>
 
-      <div class="hero-content">
-        <p class="eyebrow" id="heroSubtitle">CREATIVE DIRECTOR &amp; EVENT MANAGER — PORTFOLIO 2026</p>
-        <h1 id="heroTitle">AHMED <span>MAG</span></h1>
-        <p class="hero-desc" id="heroDescription">
-          Event Manager and Creative Director with over 5 years of experience shaping high-impact events, live activations, and creative direction across skateboarding, gaming, entertainment, and youth culture with brands like Red Bull, Intel, and PUBG.
-        </p>
-        <div class="hero-actions">
-          <button class="btn btn-gold" id="watchShowreelBtn" type="button">Watch Showreel ▶</button>
-          <a class="btn" href="#brief">Submit Project Brief ↗</a>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow" id="heroSubtitle">CREATIVE DIRECTOR &amp; EVENT MANAGER — PORTFOLIO 2026</p>
+          <h1 id="heroTitle">AHMED <span>MAG</span></h1>
+          <p class="hero-desc" id="heroDescription">
+            Event Manager and Creative Director with over 5 years of experience shaping high-impact events, live activations, and creative direction across skateboarding, gaming, entertainment, and youth culture with brands like Red Bull, Intel, and PUBG.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#work">Explore Work ↗</a>
+            <a class="btn" href="#brief">Submit Project Brief ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-portrait-wrap">
+          <div class="hero-portrait-frame" id="heroPortraitFrame">
+            <div class="hero-portrait-placeholder" id="heroPortraitPlaceholder">
+              <span>AM</span>
+              <small>Upload Creative Director Photo in Admin</small>
+            </div>
+          </div>
+          <span class="hero-portrait-caption">CREATIVE DIRECTION · LIVE EVENTS · CULTURE</span>
         </div>
       </div>
-
-      <div class="hero-tag">CREATIVE DIRECTION · LIVE EVENTS · CULTURE</div>
     </section>
 
     <section class="work-section" id="work" aria-labelledby="workHeading">

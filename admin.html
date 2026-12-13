@@ -15,7 +15,11 @@
 <body>
   <header class="topbar">
     <div class="brand-wrap">
-      <span class="ah-badge" aria-hidden="true">AM</span>
+      <span class="ah-badge" aria-hidden="true">
+        <svg viewBox="0 0 48 36" width="26" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 31C4 12 10 5 14.5 5C19 5 23.5 14 24 23C24.5 14 29 5 33.5 5C38 5 44 12 44 31" stroke="#ffd000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
       <div>
         <span class="brand-title">AHMED MAG</span>
         <span class="brand-sub">Admin Dashboard</span>
@@ -27,7 +31,7 @@
   <main class="container">
     <span class="eyebrow">AM / Content &amp; Briefs Manager</span>
     <h1>CONTROL <span>ROOM</span></h1>
-    <p class="lead">Manage showreel, events &amp; works, thumbnails, creative direction copy, and incoming project briefs.</p>
+    <p class="lead">Manage director portrait, events &amp; works, thumbnails, creative direction copy, and incoming project briefs.</p>
 
     <section id="loginView" class="panel login-box">
       <h2>ADMIN LOGIN</h2>
@@ -49,7 +53,7 @@
         <div class="panel-head">
           <div>
             <span class="eyebrow">Homepage &amp; Identity</span>
-            <h2>SHOWREEL &amp; DESCRIPTION</h2>
+            <h2>DIRECTOR PORTRAIT &amp; IDENTITY</h2>
           </div>
         </div>
         <form id="settingsForm" onsubmit="return false;">
@@ -62,10 +66,18 @@
               <label for="heroSubtitleInput">Role / Subtitle</label>
               <input id="heroSubtitleInput" type="text" value="CREATIVE DIRECTOR & EVENT MANAGER — PORTFOLIO 2026">
             </div>
+
             <div class="full">
-              <label for="showreelInput">Showreel Video URL (YouTube or MP4/WebM)</label>
-              <input id="showreelInput" type="url" placeholder="https://www.youtube.com/watch?v=... or https://.../showreel.mp4">
+              <div class="upload-zone">
+                <label for="heroPortraitFile">Upload Creative Director Portrait from Device (Max 10 MB)</label>
+                <input id="heroPortraitFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif">
+                <img id="heroPortraitPreview" class="preview-img hidden" alt="Hero portrait preview">
+              </div>
+              <label for="heroPortraitUrlInput">Or Portrait Image URL (optional)</label>
+              <input id="heroPortraitUrlInput" type="url" placeholder="https://... (auto-filled when uploading a portrait)">
+              <p class="help-text">Displays Ahmed Mag's portrait cleanly in the hero section next to his creative direction profile.</p>
             </div>
+
             <div class="full">
               <label for="heroDescInput">Hero Description</label>
               <textarea id="heroDescInput"></textarea>

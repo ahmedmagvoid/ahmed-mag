@@ -7,8 +7,7 @@
   const topbar = $("topbar");
   const navToggle = $("navToggle");
   const mainNav = $("mainNav");
-  const watchShowreelBtn = $("watchShowreelBtn");
-  const heroMedia = $("heroMedia");
+  const heroPortraitFrame = $("heroPortraitFrame");
   const heroTitleEl = $("heroTitle");
   const heroSubtitleEl = $("heroSubtitle");
   const heroDescEl = $("heroDescription");
@@ -112,34 +111,16 @@
     }
   }
 
-  let currentShowreelUrl = "";
+  function applyHeroPortrait(imageUrl) {
+    if (!heroPortraitFrame) return;
+    if (!imageUrl || !isValidUrl(imageUrl)) return;
 
-  function applyHeroBackdrop(showreelUrl) {
-    if (!heroMedia) return;
-    heroMedia.replaceChildren();
-    const ytId = getYouTubeId(showreelUrl || "");
-    if (ytId) {
-      const img = document.createElement("img");
-      img.src = `https://img.youtube.com/vi/${encodeURIComponent(ytId)}/maxresdefault.jpg`;
-      img.alt = "";
-      img.loading = "eager";
-      img.addEventListener(
-        "error",
-        () => {
-          img.src = `https://img.youtube.com/vi/${encodeURIComponent(ytId)}/hqdefault.jpg`;
-        },
-        { once: true }
-      );
-      heroMedia.appendChild(img);
-    } else if (showreelUrl && isValidUrl(showreelUrl)) {
-      const vid = document.createElement("video");
-      vid.src = showreelUrl.trim();
-      vid.muted = true;
-      vid.loop = true;
-      vid.autoplay = true;
-      vid.playsInline = true;
-      heroMedia.appendChild(vid);
-    }
+    heroPortraitFrame.replaceChildren();
+    const img = document.createElement("img");
+    img.src = imageUrl.trim();
+    img.alt = "Ahmed Mag — Creative Director";
+    img.loading = "eager";
+    heroPortraitFrame.appendChild(img);
   }
 
   function openMediaModal(item) {
@@ -154,7 +135,7 @@
       if (!embedUrl) return;
       const iframe = document.createElement("iframe");
       iframe.src = embedUrl;
-      iframe.title = item.title || "Showreel / Project video";
+      iframe.title = item.title || "Project video";
       iframe.allow =
         "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       iframe.allowFullscreen = true;
@@ -324,9 +305,10 @@
       if (data.hero_subtitle && heroSubtitleEl) heroSubtitleEl.textContent = data.hero_subtitle;
       if (data.hero_description && heroDescEl) heroDescEl.textContent = data.hero_description;
       if (data.about_text && aboutTextEl) aboutTextEl.textContent = data.about_text;
-      if (data.showreel_url) {
-        currentShowreelUrl = data.showreel_url.trim();
-        applyHeroBackdrop(currentShowreelUrl);
+
+      const portraitSrc = data.hero_image_url || data.showreel_url || "";
+      if (portraitSrc) {
+        applyHeroPortrait(portraitSrc);
       }
     } catch {
       // Fallback to default static hero/about copy
@@ -355,26 +337,6 @@
         workStatus.textContent = err?.message || "Could not load published works.";
       }
     }
-  }
-
-  if (watchShowreelBtn) {
-    watchShowreelBtn.addEventListener("click", () => {
-      if (currentShowreelUrl) {
-        const isYt = Boolean(getYouTubeId(currentShowreelUrl));
-        openMediaModal({
-          title: "AHMED MAG — Showreel",
-          media_type: isYt ? "youtube" : "video",
-          media_url: currentShowreelUrl
-        });
-        return;
-      }
-      const firstVideo = allWorks.find((w) => w.media_type === "youtube" || w.media_type === "video");
-      if (firstVideo) {
-        openMediaModal(firstVideo);
-      } else if (briefStatus) {
-        document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
-      }
-    });
   }
 
   async function sendEmailNotification(payload) {

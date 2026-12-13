@@ -20,6 +20,9 @@
 
   const settingsForm = $("settingsForm");
   const settingsStatus = $("settingsStatus");
+  const heroPortraitFileInput = $("heroPortraitFile");
+  const heroPortraitPreview = $("heroPortraitPreview");
+  const heroPortraitUrlInput = $("heroPortraitUrlInput");
 
   const workForm = $("workForm");
   const formHeading = $("formHeading");
@@ -116,6 +119,7 @@
     });
   }
 
+  bindFilePreview(heroPortraitFileInput, heroPortraitPreview);
   bindFilePreview(imageFileInput, imagePreview);
   bindFilePreview(thumbFileInput, thumbPreview);
 
@@ -140,9 +144,17 @@
       if (!data) return;
       if (data.hero_title && $("heroTitleInput")) $("heroTitleInput").value = data.hero_title;
       if (data.hero_subtitle && $("heroSubtitleInput")) $("heroSubtitleInput").value = data.hero_subtitle;
-      if (data.showreel_url && $("showreelInput")) $("showreelInput").value = data.showreel_url;
       if (data.hero_description && $("heroDescInput")) $("heroDescInput").value = data.hero_description;
       if (data.about_text && $("aboutTextInput")) $("aboutTextInput").value = data.about_text;
+
+      const existingPortrait = data.hero_image_url || data.showreel_url || "";
+      if (existingPortrait && heroPortraitUrlInput) {
+        heroPortraitUrlInput.value = existingPortrait;
+        if (heroPortraitPreview && isValidUrl(existingPortrait)) {
+          heroPortraitPreview.src = existingPortrait;
+          heroPortraitPreview.classList.remove("hidden");
+        }
+      }
     } catch (err) {
       setStatus(settingsStatus, err?.message || "Could not load site settings.", "err");
     }
@@ -153,18 +165,39 @@
     if (!db) return;
     setStatus(settingsStatus, "Saving settings...");
     try {
-      const payload = {
+      let portraitUrl = heroPortraitUrlInput?.value.trim() || "";
+      const portraitFile = heroPortraitFileInput?.files?.[0];
+      if (portraitFile) {
+        portraitUrl = await uploadToStorage(portraitFile, "hero");
+        if (heroPortraitUrlInput) heroPortraitUrlInput.value = portraitUrl;
+        if (heroPortraitPreview) {
+          heroPortraitPreview.src = portraitUrl;
+          heroPortraitPreview.classList.remove("hidden");
+        }
+      }
+
+      const basePayload = {
         id: 1,
         hero_title: $("heroTitleInput")?.value.trim() || "AHMED MAG",
         hero_subtitle: $("heroSubtitleInput")?.value.trim() || "CREATIVE DIRECTOR & EVENT MANAGER — PORTFOLIO 2026",
-        showreel_url: $("showreelInput")?.value.trim() || "",
         hero_description: $("heroDescInput")?.value.trim() || "",
         about_text: $("aboutTextInput")?.value.trim() || "",
         updated_at: new Date().toISOString()
       };
-      const { error } = await db.from("site_settings").upsert(payload, { onConflict: "id" });
-      if (error) throw error;
-      setStatus(settingsStatus, "Settings saved successfully.", "ok");
+
+      const { error } = await db
+        .from("site_settings")
+        .upsert({ ...basePayload, hero_image_url: portraitUrl || null }, { onConflict: "id" });
+
+      if (error) {
+        const { error: fallbackErr } = await db
+          .from("site_settings")
+          .upsert({ ...basePayload, showreel_url: portraitUrl }, { onConflict: "id" });
+        if (fallbackErr) throw fallbackErr;
+      }
+
+      if (heroPortraitFileInput) heroPortraitFileInput.value = "";
+      setStatus(settingsStatus, "Settings & portrait saved successfully.", "ok");
     } catch (err) {
       setStatus(settingsStatus, err?.message || "Failed to save settings.", "err");
     }
