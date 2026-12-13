@@ -231,7 +231,7 @@
     cancelEditBtn?.classList.remove("hidden");
 
     if ($("workTitle")) $("workTitle").value = w.title || "";
-    if ($("workCategory")) $("workCategory").value = w.category || "commercials";
+    if ($("workCategory")) $("workCategory").value = w.category || "events";
     if ($("mediaType")) $("mediaType").value = w.media_type || "youtube";
     if ($("sortOrder")) $("sortOrder").value = String(w.sort_order ?? 0);
     if ($("workDescription")) $("workDescription").value = w.description || "";
@@ -256,7 +256,7 @@
     if (!db) return;
 
     const title = $("workTitle")?.value.trim() || "";
-    const category = $("workCategory")?.value || "commercials";
+    const category = $("workCategory")?.value || "events";
     const mediaType = $("mediaType")?.value || "youtube";
     const sortOrder = Number.parseInt($("sortOrder")?.value || "0", 10) || 0;
     const description = $("workDescription")?.value.trim() || null;
