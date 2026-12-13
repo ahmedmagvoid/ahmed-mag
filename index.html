@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="Ahmed Magdy (AHMED MAG) — Event Manager and Creative Director with 5+ years of experience across skateboarding, gaming, live events, and youth culture.">
+  <title>AHMED MAG — Creative Director</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand-logo" href="#home" aria-label="AHMED MAG Home">
+      <span class="ah-mark" aria-hidden="true">AM</span>
+      <span class="brand-meta">
+        <span class="brand-name">AHMED MAG</span>
+        <span class="brand-role">Creative Director</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav">MENU +</button>
+    <nav class="nav" id="mainNav" aria-label="Primary Navigation">
+      <a href="#home">Showreel</a>
+      <a href="#work">Selected Work</a>
+      <a href="#about">About</a>
+      <a class="nav-brief" href="#brief">Project Brief ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-media" id="heroMedia" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow" id="heroSubtitle">CREATIVE DIRECTOR &amp; EVENT MANAGER — PORTFOLIO 2026</p>
+        <h1 id="heroTitle">AHMED <span>MAG</span></h1>
+        <p class="hero-desc" id="heroDescription">
+          Event Manager and Creative Director with over 5 years of experience shaping high-impact events, live activations, and creative direction across skateboarding, gaming, entertainment, and youth culture with brands like Red Bull, Intel, and PUBG.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" id="watchShowreelBtn" type="button">Watch Showreel ▶</button>
+          <a class="btn" href="#brief">Submit Project Brief ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-tag">CREATIVE DIRECTION · LIVE EVENTS · CULTURE</div>
+    </section>
+
+    <section class="work-section" id="work" aria-labelledby="workHeading">
+      <div class="section-head">
+        <div>
+          <span class="section-num">01 / Portfolio</span>
+          <h2 id="workHeading">SELECTED <span>WORK</span></h2>
+        </div>
+        <p class="section-sub">Major live events, brand activations, skateboarding tournaments, music videos, reels, breakdowns, and behind-the-scenes frames.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects by category">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All Work</button>
+        <button class="filter-btn" type="button" data-filter="commercials" aria-pressed="false">Commercials</button>
+        <button class="filter-btn" type="button" data-filter="television" aria-pressed="false">Television</button>
+        <button class="filter-btn" type="button" data-filter="music" aria-pressed="false">Music Videos</button>
+        <button class="filter-btn" type="button" data-filter="reels" aria-pressed="false">Reels</button>
+        <button class="filter-btn" type="button" data-filter="breakdown" aria-pressed="false">Breakdown</button>
+        <button class="filter-btn" type="button" data-filter="bts" aria-pressed="false">BTS</button>
+      </div>
+
+      <p class="work-status" id="workStatus" role="status" aria-live="polite">Loading published works...</p>
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
+
+    <section id="about" aria-labelledby="aboutHeading">
+      <div class="section-head">
+        <div>
+          <span class="section-num">02 / Profile</span>
+          <h2 id="aboutHeading">ABOUT <span>AHMED MAG</span></h2>
+        </div>
+        <p class="section-sub">Combining bold creative vision with end-to-end event operations, talent management, and on-ground production coordination.</p>
+      </div>
+
+      <div class="about-grid">
+        <p class="about-statement">STRONG EXECUTION. <span>BOLD CULTURE.</span><br>BUILT FOR LIVE IMPACT.</p>
+        <div class="about-body">
+          <p id="aboutText">
+            I am an Event Manager and Creative Director with over 5 years of experience in planning and delivering impactful events across skateboarding, gaming, entertainment, and youth culture. Since 2020, I have built and managed community-driven projects that evolved into large-scale brand and live experiences with global names such as Red Bull, Intel, and PUBG.
+          </p>
+          <div class="skills-pills" aria-label="Core skills">
+            <span class="skill-chip">Creative Direction</span>
+            <span class="skill-chip">Event Management &amp; Operations</span>
+            <span class="skill-chip">Brand Collaboration &amp; Activation</span>
+            <span class="skill-chip">Talent &amp; Artist Management</span>
+            <span class="skill-chip">Vendor &amp; Sponsorship</span>
+            <span class="skill-chip">Content Strategy</span>
+          </div>
+          <div class="about-specs">
+            <div class="spec-box">
+              <strong>5+ YRS</strong>
+              <span>Experience</span>
+            </div>
+            <div class="spec-box">
+              <strong>SINCE 2020</strong>
+              <span>Community &amp; Live</span>
+            </div>
+            <div class="spec-box">
+              <strong>RED BULL · INTEL · PUBG</strong>
+              <span>Collaborations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brief-section" id="brief" aria-labelledby="briefHeading">
+      <div class="section-head">
+        <div>
+          <span class="section-num">03 / Project Brief</span>
+          <h2 id="briefHeading">START A <span>BRIEF</span></h2>
+        </div>
+        <p class="section-sub">Share your event, campaign, or creative brief to collaborate directly with Ahmed Magdy.</p>
+      </div>
+
+      <div class="brief-layout">
+        <div class="brief-aside">
+          <h3>SEND YOUR <span>BRIEF.</span></h3>
+          <p>
+            Built for brands, agencies, event producers, artists, and partners looking for strong creative direction and reliable execution.
+          </p>
+          <div class="direct-links">
+            <a href="mailto:ahmed.magdy.elghandour@gmail.com"><span>Email</span><span>ahmed.magdy.elghandour@gmail.com ↗</span></a>
+            <a href="https://instagram.com/ahmed.maggg" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>@ahmed.maggg ↗</span></a>
+            <a href="tel:+201159453142"><span>Phone / WhatsApp</span><span>+201159453142 ↗</span></a>
+          </div>
+        </div>
+
+        <form class="brief-form" id="briefForm">
+          <div class="brief-grid">
+            <div class="field">
+              <label for="briefName">Your Name *</label>
+              <input id="briefName" name="briefName" type="text" required placeholder="Full name">
+            </div>
+            <div class="field">
+              <label for="briefCompany">Brand / Agency / Production</label>
+              <input id="briefCompany" name="briefCompany" type="text" placeholder="Brand, agency, or organization">
+            </div>
+            <div class="field">
+              <label for="briefContact">Email or Phone / WhatsApp *</label>
+              <input id="briefContact" name="briefContact" type="text" required placeholder="name@company.com or +20...">
+            </div>
+            <div class="field">
+              <label for="briefType">Production Type *</label>
+              <select id="briefType" name="briefType" required>
+                <option value="Creative Direction">Creative Direction</option>
+                <option value="Live Event & Activation">Live Event &amp; Activation</option>
+                <option value="Commercial">Commercial Campaign</option>
+                <option value="Music Video">Music Video</option>
+                <option value="Brand Film">Brand Film</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="briefTimeline">Shoot / Event Window</label>
+              <input id="briefTimeline" name="briefTimeline" type="text" placeholder="e.g. Q1 / Next Month">
+            </div>
+            <div class="field">
+              <label for="briefBudget">Estimated Budget</label>
+              <select id="briefBudget" name="briefBudget">
+                <option value="">To be discussed</option>
+                <option value="Tier 1">Tier 1</option>
+                <option value="Tier 2">Tier 2</option>
+                <option value="Tier 3">Tier 3</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="briefDetails">Project Brief &amp; Creative Notes *</label>
+              <textarea id="briefDetails" name="briefDetails" required placeholder="Outline the event or campaign concept, deliverables, timeline, and goals..."></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn-gold" type="submit" style="margin-top: 20px;">Submit Project Brief ↗</button>
+          <p class="brief-status" id="briefStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>AM · AHMED MAG — CREATIVE DIRECTOR</span>
+    <span>© <span id="year"></span> ALL RIGHTS RESERVED</span>
+    <span>POWERED BY VOID</span>
+  </footer>
+
+  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-label="Media preview" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close preview">CLOSE ✕</button>
+      <div class="modal-stage" id="modalStage"></div>
+    </div>
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>

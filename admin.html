@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <title>AM · Ahmed Mag — Admin Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <span class="ah-badge" aria-hidden="true">AM</span>
+      <div>
+        <span class="brand-title">AHMED MAG</span>
+        <span class="brand-sub">Admin Dashboard</span>
+      </div>
+    </div>
+    <button id="logoutBtn" class="btn secondary small hidden" type="button">Sign Out</button>
+  </header>
+
+  <main class="container">
+    <span class="eyebrow">AM / Content &amp; Briefs Manager</span>
+    <h1>CONTROL <span>ROOM</span></h1>
+    <p class="lead">Manage showreel, events &amp; works, thumbnails, creative direction copy, and incoming project briefs.</p>
+
+    <section id="loginView" class="panel login-box">
+      <h2>ADMIN LOGIN</h2>
+      <p class="lead">Sign in with your Supabase admin account.</p>
+      <form id="loginForm" onsubmit="return false;">
+        <label for="loginEmail">Email *</label>
+        <input id="loginEmail" type="email" autocomplete="username" required placeholder="admin@domain.com">
+
+        <label for="loginPassword">Password *</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password">
+
+        <button class="btn" type="submit" style="width: 100%;">Sign In ↗</button>
+      </form>
+      <p id="loginStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Homepage &amp; Identity</span>
+            <h2>SHOWREEL &amp; DESCRIPTION</h2>
+          </div>
+        </div>
+        <form id="settingsForm" onsubmit="return false;">
+          <div class="grid-2">
+            <div>
+              <label for="heroTitleInput">Hero Title</label>
+              <input id="heroTitleInput" type="text" value="AHMED MAG">
+            </div>
+            <div>
+              <label for="heroSubtitleInput">Role / Subtitle</label>
+              <input id="heroSubtitleInput" type="text" value="CREATIVE DIRECTOR & EVENT MANAGER — PORTFOLIO 2026">
+            </div>
+            <div class="full">
+              <label for="showreelInput">Showreel Video URL (YouTube or MP4/WebM)</label>
+              <input id="showreelInput" type="url" placeholder="https://www.youtube.com/watch?v=... or https://.../showreel.mp4">
+            </div>
+            <div class="full">
+              <label for="heroDescInput">Hero Description</label>
+              <textarea id="heroDescInput"></textarea>
+            </div>
+            <div class="full">
+              <label for="aboutTextInput">About Bio</label>
+              <textarea id="aboutTextInput"></textarea>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit">Save Settings ↗</button>
+          </div>
+        </form>
+        <p id="settingsStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Portfolio Library</span>
+            <h2 id="formHeading">ADD NEW WORK</h2>
+          </div>
+          <button id="cancelEditBtn" class="btn secondary small hidden" type="button">Cancel Edit</button>
+        </div>
+
+        <form id="workForm" onsubmit="return false;">
+          <div class="grid-2">
+            <div>
+              <label for="workTitle">Project / Event Title *</label>
+              <input id="workTitle" type="text" required maxlength="180" placeholder="e.g. PUBG Drop & Flex 2025">
+            </div>
+            <div>
+              <label for="workCategory">Category *</label>
+              <select id="workCategory" required>
+                <option value="commercials">Commercials</option>
+                <option value="television">Television</option>
+                <option value="music">Music Videos</option>
+                <option value="reels">Reels</option>
+                <option value="breakdown">Breakdown</option>
+                <option value="bts">BTS</option>
+              </select>
+            </div>
+            <div>
+              <label for="mediaType">Media Source Type *</label>
+              <select id="mediaType" required>
+                <option value="youtube">YouTube Link</option>
+                <option value="video">Upload Video File (MP4/WebM/MOV)</option>
+                <option value="image">Upload Image / Image URL</option>
+              </select>
+            </div>
+            <div>
+              <label for="sortOrder">Display Order (smaller first)</label>
+              <input id="sortOrder" type="number" step="1" value="0">
+            </div>
+
+            <div class="full" id="youtubeGroup">
+              <label for="youtubeUrl">YouTube Video or Shorts URL *</label>
+              <input id="youtubeUrl" type="url" placeholder="https://youtu.be/... or https://youtube.com/shorts/...">
+            </div>
+
+            <div class="full hidden" id="videoUploadGroup">
+              <div class="upload-zone">
+                <label for="videoFile">Upload Video from Device (Max 150 MB)</label>
+                <input id="videoFile" type="file" accept="video/mp4,video/webm,video/ogg,video/quicktime">
+              </div>
+              <label for="videoUrlFallback">Or Direct Video URL (optional)</label>
+              <input id="videoUrlFallback" type="url" placeholder="https://...">
+            </div>
+
+            <div class="full hidden" id="imageGroup">
+              <div class="upload-zone">
+                <label for="imageFile">Upload Image from Device (Max 10 MB)</label>
+                <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif">
+                <img id="imagePreview" class="preview-img hidden" alt="Selected image preview">
+              </div>
+              <label for="imageUrlFallback">Or Image URL (optional)</label>
+              <input id="imageUrlFallback" type="url" placeholder="https://...">
+            </div>
+
+            <div class="full">
+              <div class="upload-zone">
+                <label for="thumbFile">Custom Thumbnail Upload (Optional — Max 10 MB)</label>
+                <input id="thumbFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif">
+                <img id="thumbPreview" class="preview-img hidden" alt="Thumbnail preview">
+              </div>
+              <label for="thumbUrl">Or Thumbnail Image URL (Optional)</label>
+              <input id="thumbUrl" type="url" placeholder="https://... (auto-uses YouTube thumb or uploaded image if empty)">
+              <p class="help-text">Tip: Uploading a custom thumbnail overrides automatic thumbnails on the portfolio grid.</p>
+            </div>
+
+            <div class="full">
+              <label for="workDescription">Description (Optional)</label>
+              <textarea id="workDescription" maxlength="2000" placeholder="Role, creative direction, event scale, and notes"></textarea>
+            </div>
+
+            <div class="full">
+              <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input id="isPublished" type="checkbox" checked>
+                <span>Publish on public portfolio</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="saveWorkBtn" class="btn" type="submit">Save Work ↗</button>
+            <button id="resetWorkBtn" class="btn secondary" type="button">Clear Form</button>
+          </div>
+        </form>
+        <p id="formStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Archive Controls</span>
+            <h2>MANAGE WORKS</h2>
+          </div>
+          <button id="refreshWorksBtn" class="btn secondary small" type="button">Refresh</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="filterCategory">Filter Category</label>
+            <select id="filterCategory">
+              <option value="all">All Categories</option>
+              <option value="commercials">Commercials</option>
+              <option value="television">Television</option>
+              <option value="music">Music Videos</option>
+              <option value="reels">Reels</option>
+              <option value="breakdown">Breakdown</option>
+              <option value="bts">BTS</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterStatus">Publication Status</label>
+            <select id="filterStatus">
+              <option value="all">All (Published &amp; Hidden)</option>
+              <option value="published">Published Only</option>
+              <option value="hidden">Hidden Only</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="listStatus" class="status" role="status" aria-live="polite"></p>
+        <div id="workList" class="work-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Client Submissions</span>
+            <h2>PROJECT BRIEFS</h2>
+          </div>
+          <button id="refreshBriefsBtn" class="btn secondary small" type="button">Refresh Briefs</button>
+        </div>
+        <p id="briefsStatus" class="status" role="status" aria-live="polite"></p>
+        <div id="briefsList" class="brief-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer style="text-align:center; padding:24px 16px; border-top:1px solid rgba(255,255,255,0.16); color:#b6bcc8; font-size:10px; letter-spacing:0.16em; text-transform:uppercase;">
+    POWERED BY VOID
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>
